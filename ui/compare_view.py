@@ -145,6 +145,10 @@ def render_compare_view(wt_data: dict|None, sample_data: dict|None, modules: lis
     st.subheader("Complete Comparative Lab Report")
     wt_prot = mut_res.get("Healthy_prot", "")
     sample_prot = mut_res.get("Sample_prot", "")
+    comp_score = sequence_compatibility(wt_seq, sample_seq)
+    mut_type = mut_res.get("Type", "None")
+    mut_dna_pos = mut_res.get("Mutation position in the DNA", "N/A")
+    mut_prot_pos = mut_res.get("Mutation position in the protein", "N/A")
     full_html_report = f"""<!DOCTYPE html>
     <html>
     <head>
@@ -276,8 +280,12 @@ def render_compare_view(wt_data: dict|None, sample_data: dict|None, modules: lis
             <p><strong>Nucleotide Sequence:</strong></p>
             <code>{clean_sample}</code>
           </div>
-
         </div>
+        <div class="metrics" style="margin-top: 18px;">
+          <div class="metric-box m-mint"><strong>Sequence Compatibility</strong><br>{comp_score:.1f}%</div>
+          <div class="metric-box m-pink"><strong>Mutation Type</strong><br>{mut_type}</div>
+          <div class="metric-box m-cyan"><strong>DNA Position</strong><br>{mut_dna_pos}</div>
+          <div class="metric-box m-pink"><strong>Protein Position</strong><br>{mut_prot_pos}</div>
       </div>
 
       {f'''<div class="card">

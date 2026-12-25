@@ -286,8 +286,8 @@ def render_compare_view(wt_data: dict|None, sample_data: dict|None, modules: lis
           <div class="metric-box m-pink"><strong>Mutation Type</strong><br>{mut_type}</div>
           <div class="metric-box m-cyan"><strong>DNA Position</strong><br>{mut_dna_pos}</div>
           <div class="metric-box m-pink"><strong>Protein Position</strong><br>{mut_prot_pos}</div>
+        </div>
       </div>
-
       {f'''<div class="card">
         <h2>2. Superimposed Biophysical Profiles (WT vs Sample)</h2>
         {hydro_html}

@@ -14,6 +14,9 @@ COMPARISON_ONLY_MODULES = [
 ]
 def render_sidebar()->tuple[str, list[str]]:
     st.sidebar.header("Analysis settings")
+    st.sidebar.caption(
+        "**Educational Prototype:**Built for academic purposes and biophysical modeling only.",
+    )
     mode = st.sidebar.radio(
         "Analysis mode",
         ["Single sequence", "Compare (WT Vs Sample)"],

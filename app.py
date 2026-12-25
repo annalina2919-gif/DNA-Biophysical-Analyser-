@@ -22,7 +22,6 @@ def set_bg_image(image_path):
             background: transparent !important;
         }}
 
-        /* Carte centrale plus étroite et plus transparente */
         .block-container {{
             max-width: 1125px !important;
             background: rgba(255, 255, 255, 0.72) !important;
@@ -34,20 +33,26 @@ def set_bg_image(image_path):
             border: 1px solid rgba(255, 255, 255, 0.6) !important;
             box-shadow: 0 8px 32px rgba(0, 30, 60, 0.15) !important;
         }}
-
-        /* Barre latérale inchangée */
+        
         [data-testid="stSidebar"] {{
             background: rgba(255, 255, 255, 0.75) !important;
             backdrop-filter: blur(16px);
             border-right: 1px solid rgba(255, 255, 255, 0.5);
         }}
-
-        /* Boîtes internes (séquence, upload) bien lisibles */
+        
         div[data-testid="stExpander"], div[data-testid="stMetric"], .stTextArea textarea, [data-testid="stFileUploader"] {{
             background: rgba(255, 255, 255, 0.85) !important;
             border: 1px solid rgba(200, 220, 235, 0.8) !important;
             border-radius: 12px !important;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }}
+        @media (max-width: 768px) {{
+            .block-container {{
+                padding: 1rem 0.8rem !important;
+                margin-top: 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+                border-radius: 12px !important;
+            }}
         }}
         </style>
         """,
